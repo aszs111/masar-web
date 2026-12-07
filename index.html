@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b5e20">
+<title>مسار</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map"></div>
+
+<!-- شريط البحث -->
+<div id="top">
+  <form id="searchForm" autocomplete="off">
+    <button type="button" class="ico" id="menuBtn" aria-label="القائمة">☰</button>
+    <input id="q" type="search" placeholder="ابحث عن مكان أو إحداثيات" enterkeyhint="search">
+    <button type="submit" class="ico" aria-label="بحث">⌕</button>
+  </form>
+  <div id="results" hidden></div>
+</div>
+
+<!-- أزرار جانبية -->
+<div id="side">
+  <button class="round" id="layerBtn" title="نوع الخريطة">🗺</button>
+  <button class="round" id="zin" title="تكبير">+</button>
+  <button class="round" id="zout" title="تصغير" style="font-size:28px;line-height:1">-</button>
+  <button class="round" id="locBtn" title="موقعي">◎</button>
+</div>
+
+<!-- شريط الأدوات -->
+<nav id="tools">
+  <button data-tool="route"><b>↱</b><span>الطريق</span></button>
+  <button data-tool="measure"><b>📏</b><span>قياس</span></button>
+  <button data-tool="area"><b>⬚</b><span>منطقة</span></button>
+  <button data-tool="earth"><b>🛰</b><span>تغيرات الأرض</span></button>
+  <button data-tool="weather"><b>🌤</b><span>الطقس</span></button>
+  <button data-tool="qibla"><b>🕋</b><span>القبلة</span></button>
+  <button data-tool="favs"><b>★</b><span>المفضلة</span></button>
+</nav>
+
+<!-- اللوحة السفلية -->
+<section id="sheet" hidden>
+  <div class="grip"></div>
+  <header><h2 id="sheetTitle"></h2><button class="ico" id="sheetClose" aria-label="إغلاق">✕</button></header>
+  <div id="sheetBody"></div>
+</section>
+
+<!-- زر «انتهيت» للقياس -->
+<div id="float" hidden></div>
+<div id="toast" hidden></div>
+
+<script src="lib/leaflet.js"></script>
+<script src="lib/adhan.umd.min.js"></script>
+<script src="lib/geotiff.js"></script>
+<script src="js/core.js"></script>
+<script src="js/search.js"></script>
+<script src="js/route.js"></script>
+<script src="js/measure.js"></script>
+<script src="js/sat.js"></script>
+<script src="js/area.js"></script>
+<script src="js/earth.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/qibla.js"></script>
+<script src="js/favs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
