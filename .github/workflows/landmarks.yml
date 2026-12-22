@@ -1,0 +1,24 @@
+name: landmarks-data
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/landmarks.yml", "tools/landmarks.py"]
+  schedule:
+    - cron: "17 2 1 * *"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -q osmium-tool
+      - run: curl -sL -o gcc.pbf https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf && ls -la gcc.pbf
+      - run: osmium tags-filter gcc.pbf nwr/historic nwr/tourism=attraction,museum,viewpoint,gallery,zoo,theme_park nwr/heritage -o lm.pbf --overwrite
+      - run: osmium export lm.pbf -f geojsonseq -o lm.geojsonseq --overwrite --geometry-types=point,linestring,polygon
+      - run: mkdir -p data && python3 tools/landmarks.py lm.geojsonseq data/landmarks-gcc.json && ls -la data
+      - run: |
+          git config user.name "masar-bot"; git config user.email "bot@users.noreply.github.com"
+          git add data/landmarks-gcc.json
+          git commit -m "landmarks data" || exit 0
+          git push
